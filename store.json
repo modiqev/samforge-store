@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "SamForge",
-  "generatedAt": "2026-12-27T23:11:16Z",
+  "generatedAt": "2026-12-27T23:23:06Z",
   "apps": [
     {
       "id": "com.samforge.rabta",
@@ -32,10 +32,10 @@
       "summary": "Battery, RAM, network and storage, with widgets.",
       "icon": null,
       "channel": "beta",
-      "minSdk": null,
-      "certSha256": null,
-      "versionName": "0.5.0-beta.12",
-      "versionCode": null,
+      "minSdk": 24,
+      "certSha256": "3E:B1:F1:C7:6E:B0:C1:75:A1:F3:E0:19:F7:C9:9E:9F:22:89:59:EE:E9:29:D4:75:4F:4C:6D:E6:92:A4:DD:8A",
+      "versionName": "0.5",
+      "versionCode": 10012,
       "prerelease": true,
       "publishedAt": "2026-12-25T16:24:54Z",
       "releaseId": 497500092,
