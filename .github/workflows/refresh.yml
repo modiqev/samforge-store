@@ -1,0 +1,43 @@
+name: Refresh store
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - apps.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh store.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh.py
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- store.json obtainium.json; then
+            echo "no changes"
+            exit 0
+          fi
+          git config user.name "SamForge"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store.json obtainium.json
+          git commit -m "chore: refresh store"
+          git push
