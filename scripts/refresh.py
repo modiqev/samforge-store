@@ -248,9 +248,10 @@ def resolve(app, previous):
     reuse = (previous
              and previous.get("releaseId") == entry["releaseId"]
              and previous.get("apkSha256") == entry["apkSha256"]
-             and previous.get("versionCode") is not None)
+             and previous.get("versionCode") is not None
+             and previous.get("manifestVersionName") is not None)
     if reuse:
-        for key in ("versionCode", "versionName", "manifestVersionName", "minSdk", "certSha256"):
+        for key in ("versionCode", "manifestVersionName", "minSdk", "certSha256"):
             entry[key] = previous.get(key)
         log("  %s (unchanged, kept cached APK facts)" % entry["versionName"])
         return entry
