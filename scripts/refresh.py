@@ -189,6 +189,7 @@ def base_entry(app):
         "minSdk": None,
         "certSha256": None,
         "versionName": None,
+        "manifestVersionName": None,
         "versionCode": None,
         "prerelease": None,
         "publishedAt": None,
@@ -205,7 +206,7 @@ def merge_previous(entry, previous):
     """Keep the last known release fields, but only for the same repo."""
     if not previous or previous.get("repo") != entry["repo"]:
         return entry
-    for key in ("minSdk", "certSha256", "versionName", "versionCode", "prerelease",
+    for key in ("minSdk", "certSha256", "versionName", "manifestVersionName", "versionCode", "prerelease",
                 "publishedAt", "releaseId", "apkUrl", "apkSize", "apkSha256",
                 "releaseUrl", "changelog"):
         entry[key] = previous.get(key)
@@ -249,7 +250,7 @@ def resolve(app, previous):
              and previous.get("apkSha256") == entry["apkSha256"]
              and previous.get("versionCode") is not None)
     if reuse:
-        for key in ("versionCode", "versionName", "minSdk", "certSha256"):
+        for key in ("versionCode", "versionName", "manifestVersionName", "minSdk", "certSha256"):
             entry[key] = previous.get(key)
         log("  %s (unchanged, kept cached APK facts)" % entry["versionName"])
         return entry
@@ -265,9 +266,11 @@ def resolve(app, previous):
         if not entry["apkSha256"]:
             entry["apkSha256"] = local_digest
         facts = apk_facts(apk_path)
-        entry.update(facts)
-        if facts["versionName"]:
-            entry["versionName"] = facts["versionName"]
+        entry.update({k: facts[k] for k in ("versionCode", "minSdk", "certSha256")})
+        entry["manifestVersionName"] = facts["versionName"]
+        tag = (release.get("tag_name") or "").lstrip("vV")
+        if not re.match(r"^\d", tag):
+            entry["versionName"] = facts["versionName"] or entry["versionName"]
         log("  %s (versionCode %s)" % (entry["versionName"], entry["versionCode"]))
     except Exception as e:  # noqa: BLE001
         log("  ! could not read the APK: %s" % e)
