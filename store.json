@@ -1,29 +1,11 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-28T03:21:18Z",
+  "generatedAt": "2026-12-28T03:29:00Z",
   "apps": [
     {
       "id": "com.sammonitor.app",
       "name": "Sam Monitor",
       "repo": "https://github.com/modiqev/SamMonitor",
-      "branch": "main",
-      "betaPath": "beta.json",
-      "stablePath": "stable.json",
-      "readmePath": "README.md"
-    },
-    {
-      "id": "com.samforge.nodio",
-      "name": "Nodio",
-      "repo": "https://github.com/modiqev/nodio",
-      "branch": "main",
-      "betaPath": "beta.json",
-      "stablePath": "stable.json",
-      "readmePath": "README.md"
-    },
-    {
-      "id": "com.samforge.rabta",
-      "name": "Rabta",
-      "repo": "https://github.com/modiqev/rabta",
       "branch": "main",
       "betaPath": "beta.json",
       "stablePath": "stable.json",
