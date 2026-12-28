@@ -1,43 +1,37 @@
-name: Refresh store
+name: Clean up legacy files
+
+# One-time cleanup. The store is a registry now: store.json names each app's
+# repo and the files to read there, so there is nothing left to generate.
+# This run removes the files the registry replaced, including this workflow.
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - apps.json
 
 permissions:
   contents: write
 
-concurrency:
-  group: refresh
-  cancel-in-progress: true
-
 jobs:
-  refresh:
+  cleanup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Refresh store.json
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/refresh.py
-
-      - name: Commit if anything changed
+      - name: Remove the files the registry replaced
         run: |
-          if git diff --quiet -- store.json obtainium.json; then
-            echo "no changes"
+          git rm -r -f --ignore-unmatch \
+            .github/workflows/refresh.yml \
+            scripts/refresh.py \
+            apps.json \
+            obtainium.json \
+            apps/README.md
+
+      - name: Commit and push
+        run: |
+          if git diff --cached --quiet; then
+            echo "nothing left to remove"
             exit 0
           fi
           git config user.name "SamForge"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add store.json obtainium.json
-          git commit -m "chore: refresh store"
+          git commit -m "chore: remove the files the registry replaced"
           git push
